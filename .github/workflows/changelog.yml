@@ -18,7 +18,7 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - uses: actions/checkout@v7.0.1
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           # Check out the exact commit the tag points at (the default for a
           # tag-push) so the generated changelog matches the release being
@@ -37,7 +37,7 @@ jobs:
       # rewrites the whole file, so the title stays at the top instead of being
       # pushed below each new release. Same config as server_lux/server_encoder.
       - name: Generate full changelog
-        uses: orhun/git-cliff-action@v4
+        uses: orhun/git-cliff-action@a9a95522b26fe6403f7bb24031f21fb573d0f5ff # v4.9.1
         with:
           args: --verbose
         env:
@@ -47,7 +47,7 @@ jobs:
       # Only this release's entries, for the GitHub Release body. Passing the
       # whole CHANGELOG.md would repeat every past release in every release.
       - name: Generate release notes
-        uses: orhun/git-cliff-action@v4
+        uses: orhun/git-cliff-action@a9a95522b26fe6403f7bb24031f21fb573d0f5ff # v4.9.1
         id: release-notes
         with:
           args: --verbose --latest --strip all
@@ -103,7 +103,7 @@ jobs:
           fi
 
       - name: Upload changelog as artifact
-        uses: actions/upload-artifact@v7
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: changelog
           path: CHANGELOG.md
@@ -113,7 +113,7 @@ jobs:
       # the tag. Same action as server_lux/server_encoder.
       - name: Create GitHub Release
         if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/')
-        uses: softprops/action-gh-release@v3
+        uses: softprops/action-gh-release@88b783939ccdbabad21b9a37510aed7fad5f2e60 # v3.0.5
         with:
           body_path: NOTES.md
           tag_name: ${{ github.ref_name }}
